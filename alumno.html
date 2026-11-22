@@ -40,7 +40,46 @@ body.side-open #backdrop{display:block}
 .sel-wrap{min-width:0;flex:1}.sel-conv{max-width:100%;text-overflow:ellipsis}
 .stat .n{white-space:nowrap}
 tr[data-sol]{cursor:pointer}
+.foto-box{width:120px;height:160px;border:1px solid #ccd;border-radius:.4rem;background:#eef1f4;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.foto-box img{width:100%;height:100%;object-fit:cover}.foto-box i{font-size:3.5rem;color:#aab}
+.carnet-pair{display:flex;gap:1rem;flex-wrap:wrap}
+.carnet{width:85.6mm;height:54mm;border:.3mm solid #bbb;border-radius:3mm;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-family:'Segoe UI',Arial,sans-serif;color:#222;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.12);box-sizing:border-box}
+.c-head{height:10mm;border-bottom:.6mm solid #8a171f;display:flex;align-items:center;gap:2mm;padding:0 3mm;flex-shrink:0}
+.c-head img{height:6.5mm}.c-head span{font-size:5.2pt;font-weight:600;color:#8a171f;line-height:1.15;text-transform:uppercase}
+.c-body{flex:1;display:flex;gap:3mm;padding:2.5mm 3mm;min-height:0}
+.c-foto{width:24mm;height:32mm;border:.3mm solid #999;background:#eee;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.c-foto img{width:100%;height:100%;object-fit:cover}.c-foto i{font-size:14mm;color:#bbb}
+.c-data{flex:1;min-width:0;display:flex;flex-direction:column;gap:1mm}
+.c-name{font-size:7.5pt;font-weight:700;line-height:1.1;margin-bottom:.8mm;color:#8a171f}
+.c-data small{display:block;font-size:4.5pt;color:#777;text-transform:uppercase;line-height:1}
+.c-data b{font-size:6.8pt;line-height:1.15}
+.c-foot{height:4.2mm;background:#8a171f;color:#fff;font-size:5pt;letter-spacing:.3mm;text-align:center;line-height:4.2mm;flex-shrink:0}
+.carnet.back{font-size:5.6pt;line-height:1.35}
+.carnet.back .c-strip{height:8mm;background:#222;margin:5mm 0 3mm}
+.carnet.back p{margin:0 4mm 1.5mm}
+.carnet.back .c-sign{margin:4mm 4mm 0;border-top:.25mm solid #444;width:42mm;text-align:center;font-size:4.8pt;color:#555;padding-top:.5mm}
+.carnet.back .c-ci{margin:1.5mm 4mm 0;font-weight:700;font-size:6.5pt}
+.carnet.back .c-rep{margin:auto 0 0;background:#f3f3f3;text-align:center;font-size:4.5pt;color:#888;padding:.8mm 0}
+#printArea{display:none}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-carnet>*:not(#printArea){display:none!important}
+ body.print-carnet #printArea{display:flex!important;flex-direction:column;gap:6mm;align-items:flex-start}
+ body.print-carnet{background:#fff}.carnet{box-shadow:none}
+ @page{size:A4;margin:12mm}
+}
 a.list-group-item-action b{color:var(--upap)}
+#bell{color:#fff;position:relative;padding:.2rem .5rem}
+#bellN{position:absolute;top:0;right:0;font-size:.62rem}
+.notif-item{cursor:pointer}.notif-item.nueva{background:#fff8e6;font-weight:600}
+.recibo{width:150mm;border:.3mm solid #888;padding:8mm;font-family:'Segoe UI',Arial,sans-serif;color:#222;box-sizing:border-box}
+.rc-head{display:flex;align-items:center;gap:4mm;border-bottom:.6mm solid #8a171f;padding-bottom:3mm;margin-bottom:4mm}
+.rc-head img{height:12mm}.rc-head div{flex:1;font-size:9pt}.rc-n{font-weight:700;color:#8a171f;font-size:11pt;flex:none!important}
+.rc-t{width:100%;border-collapse:collapse;font-size:10pt}.rc-t th{text-align:left;width:32%;color:#555;font-weight:600;padding:1.5mm 0;border-bottom:.2mm solid #ddd}.rc-t td{padding:1.5mm 0;border-bottom:.2mm solid #ddd}
+.rc-foot{display:flex;align-items:center;gap:4mm;margin-top:5mm;font-size:8pt;color:#666}.rc-qr{width:24mm;height:24mm}
+.carnet.back{position:relative}.carnet.back p{margin:0 20mm 1.5mm 4mm}
+.c-qr{position:absolute;right:3mm;bottom:6.5mm;text-align:center;font-size:4pt;color:#555}.c-qr img{width:15mm;height:15mm;display:block}
+.hab-item{display:flex;justify-content:space-between;gap:.5rem;padding:.45rem 0;border-bottom:1px solid #eee;flex-wrap:wrap}
 @media(max-width:991px){
  #side{transform:translateX(-100%);box-shadow:none}#side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
  #top,main{left:0;margin-left:0}#top{padding:0 .75rem;gap:.5rem}
@@ -65,6 +104,7 @@ a.list-group-item-action b{color:var(--upap)}
     <a class="nav-link" data-v="asistencia" href="#asistencia"><i class="mdi mdi-calendar-check-outline"></i>Asistencia</a>
     <a class="nav-link" data-v="horario" href="#horario"><i class="mdi mdi-clock-outline"></i>Horario</a>
     <a class="nav-link" data-v="plan" href="#plan"><i class="mdi mdi-timeline-check-outline"></i>Plan de estudios</a>
+    <a class="nav-link" data-v="inscripciones" href="#inscripciones"><i class="mdi mdi-clipboard-check-outline"></i>Inscripciones</a>
   <div class="menu-title">Trámites</div>
     <a class="nav-link" data-v="solicitudes" href="#solicitudes"><i class="mdi mdi-file-document-edit-outline"></i>Solicitudes</a>
     <a class="nav-link" data-v="agenda" href="#agenda"><i class="mdi mdi-calendar-clock-outline"></i>Agendamientos</a>
@@ -77,6 +117,7 @@ a.list-group-item-action b{color:var(--upap)}
   <div class="menu-title">Recursos</div>
     <a class="nav-link" href="https://cicco.org.py/" target="_blank"><i class="mdi mdi-book-open-variant"></i>Bibliotecas virtuales</a>
   </nav>
+  <div class="px-4 py-3 small" style="color:#8391a2">Versión 4.2</div>
 </aside>
 
 <header id="top">
@@ -85,21 +126,11 @@ a.list-group-item-action b{color:var(--upap)}
   <!-- SELETOR DE CONVOCATÓRIA (DO 1º AO 10º PERÍODO) -->
   <div class="d-flex align-items-center gap-2 sel-wrap">
     <span class="fw-semibold d-none d-md-inline">Medicina</span>
-    <select id="selectConvocatoria" class="sel-conv">
-      <option value="2026.2" selected>2026.2 - 10º Semestre (Actual)</option>
-      <option value="2026.1">2026.1 - 9º Semestre</option>
-      <option value="2025.2">2025.2 - 8º Semestre</option>
-      <option value="2025.1">2025.1 - 7º Semestre</option>
-      <option value="2024.2">2024.2 - 6º Semestre</option>
-      <option value="2024.1">2024.1 - 5º Semestre</option>
-      <option value="2023.2">2023.2 - 4º Semestre</option>
-      <option value="2023.1">2023.1 - 3º Semestre</option>
-      <option value="2022.2">2022.2 - 2º Semestre</option>
-      <option value="2022.1">2022.1 - 1º Semestre</option>
-    </select>
+    <select id="selectConvocatoria" class="sel-conv"><option value="">Cargando...</option></select>
   </div>
 
   <div class="ms-auto d-flex align-items-center gap-3 flex-shrink-0">
+    <button class="btn btn-link" id="bell" aria-label="Notificaciones"><i class="mdi mdi-bell-outline fs-4"></i><span class="badge bg-danger d-none" id="bellN">0</span></button>
     <span class="text-end lh-sm d-none d-lg-block"><b id="uName">Alumno</b><br><small id="uCi" class="opacity-75"></small></span>
     <button class="btn btn-light btn-sm" id="logout" aria-label="Cerrar sesión"><i class="mdi mdi-logout"></i><span class="d-none d-sm-inline"> Cerrar sesión</span></button>
   </div>
@@ -111,6 +142,7 @@ a.list-group-item-action b{color:var(--upap)}
   <section id="v-inicio" class="view on">
     <h4 class="mb-3">Bienvenido/a, <span class="uFirst">Alumno</span></h4>
     <div class="row g-3 mb-3" id="stats"></div>
+    <div class="card mb-3" id="habWrap" style="display:none"><div class="card-body" id="habCard"></div></div>
     <div class="row g-3">
       <div class="col-lg-7"><div class="card"><div class="card-body"><h6>Rotaciones / Clases de la semana</h6><div id="hoy"></div></div></div></div>
       <div class="col-lg-5"><div class="card"><div class="card-body"><h6>Últimos avisos</h6><div id="avisosMini"></div></div></div></div>
@@ -126,9 +158,9 @@ a.list-group-item-action b{color:var(--upap)}
         <label class="small">Buscar: <input id="calQ" class="form-control form-control-sm d-inline-block w-auto"></label>
       </div>
       <div class="table-responsive"><table class="table table-hover align-middle mb-2">
-        <thead><tr><th>Materia / Profesor</th><th>Asist.</th><th>1er Parcial</th><th>2º Parcial</th><th>Recuperatorio</th><th>Final Ordinario</th><th>Complementario</th><th>Fecha</th><th>Nota</th><th>Situación</th></tr></thead>
+        <thead><tr><th>Materia / Profesor</th><th>Asist.</th><th>1er P. <small>/20</small></th><th>2º P. <small>/20</small></th><th>Oral <small>/5</small></th><th>Práctico <small>/5</small></th><th>Recup.</th><th>Proceso <small>/50</small></th><th>Habilitación</th><th>Final <small>/50</small></th><th>Compl. <small>/50</small></th><th>Total</th><th>Nota</th><th>Situación</th></tr></thead>
         <tbody id="calBody"></tbody></table></div>
-      <p class="text-muted small mb-2">Escala: 1 (0-59%), 2 (60-70%), 3 (71-80%), 4 (81-90%), 5 (91-100%). Nota final = 40% parciales + 60% final. El recuperatorio reemplaza al parcial con puntaje menor a 60; el complementario reemplaza al final ordinario reprobado.</p>
+      <p class="text-muted small mb-2">Proceso (50 pts) = 1er parcial 20 + 2º parcial 20 + trabajo oral 5 + trabajo práctico 5. Para rendir el final hace falta: proceso de al menos 30 pts (60%), cuotas al día y, en el 2º semestre, la cuota de diciembre paga antes del inicio de las finales. Final 50 pts. Total 100: 1 (0-59), 2 (60-70), 3 (71-80), 4 (81-90), 5 (91-100). El recuperatorio reemplaza al parcial que mejore; el complementario reemplaza al final ordinario reprobado.</p>
       <div class="d-flex justify-content-between align-items-center"><small id="calInfo" class="text-muted"></small><div class="btn-group btn-group-sm" id="calPag"></div></div>
     </div></div>
   </section>
@@ -149,7 +181,7 @@ a.list-group-item-action b{color:var(--upap)}
     <div class="card"><div class="card-body"><h5>Estado de cuenta</h5>
       <div class="row g-3 mb-3" id="ctaStats"></div>
       <div class="table-responsive"><table class="table table-hover align-middle">
-        <thead><tr><th>Concepto</th><th>Vencimiento</th><th class="text-end">Importe (Gs.)</th><th>Fecha de pago</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Concepto</th><th>Vencimiento</th><th class="text-end">Importe (Gs.)</th><th>Fecha de pago</th><th>Estado</th><th>Recibo</th></tr></thead>
         <tbody id="ctaBody"></tbody></table></div></div></div>
   </section>
 
@@ -164,6 +196,7 @@ a.list-group-item-action b{color:var(--upap)}
       <div class="small text-muted mb-2" id="solInfo"></div>
       <div class="mb-2" id="solMatBox"><label class="form-label" for="solMat">Materia</label><select id="solMat" class="form-select"></select></div>
       <div class="mb-3"><label class="form-label" for="solObs">Motivo u observación</label><textarea id="solObs" rows="3" class="form-control"></textarea></div>
+      <div class="mb-3"><label class="form-label" for="solFiles">Adjuntos (opcional)</label><input type="file" id="solFiles" class="form-control" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><div class="form-text">PDF, JPG o PNG. Máximo 3 archivos de 5 MB.</div></div>
       <div id="solMsg"></div>
       <button class="btn btn-upap w-100" id="solEnviar">Enviar solicitud</button>
     </div></div></div>
@@ -191,19 +224,66 @@ a.list-group-item-action b{color:var(--upap)}
     </div></div></div>
   </div></section>
 
+  <section id="v-inscripciones" class="view">
+    <div id="inscMsg"></div>
+    <div class="card mb-3"><div class="card-body"><h5>Inscripción a materias</h5><div class="small text-muted mb-2" id="inscMatInfo"></div>
+      <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Sem.</th><th>Materia</th><th>Profesor</th><th>Correlativa</th><th>Estado</th><th></th></tr></thead><tbody id="inscMatBody"></tbody></table></div></div></div>
+    <div class="card"><div class="card-body"><h5>Mesas de examen</h5><p class="small text-muted mb-2">La inscripción se cierra 48 horas antes. Para rendir el final tenés que estar habilitado/a (ver Calificaciones).</p>
+      <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Fecha</th><th>Hora</th><th>Materia</th><th>Tipo</th><th>Aula</th><th>Cupo</th><th>Estado</th><th></th></tr></thead><tbody id="mesaBody"></tbody></table></div></div></div>
+  </section>
+
   <section id="v-plan" class="view"><h5 class="mb-3">Plan de estudios</h5><div id="planBody"></div></section>
 
-  <section id="v-perfil" class="view"><div class="card"><div class="card-body"><h5>Mi perfil</h5>
-    <div class="table-responsive"><table class="table mb-0"><tbody id="perfilBody"></tbody></table></div></div></div></section>
+  <section id="v-perfil" class="view">
+    <div class="row g-3"><div class="col-lg-7"><div class="card"><div class="card-body"><h5>Mi perfil</h5>
+      <div class="d-flex gap-3 align-items-start flex-wrap mb-3">
+        <div class="foto-box" id="perfilFoto"><i class="mdi mdi-account"></i></div>
+        <div><label class="btn btn-outline-secondary btn-sm mb-2"><i class="mdi mdi-camera-outline"></i> Subir o cambiar foto<input type="file" id="fotoInput" accept="image/*" hidden></label>
+          <div class="small text-muted mb-2">Foto tipo carnet: de frente, rostro visible y fondo claro. Se recorta en formato 3:4.</div><div id="fotoMsg"></div></div>
+      </div>
+      <div class="table-responsive"><table class="table mb-0"><tbody id="perfilBody"></tbody></table></div></div></div></div>
+    <div class="col-lg-5"><div class="card"><div class="card-body"><h5>Cambiar contraseña</h5>
+      <div class="mb-2"><label class="form-label" for="pwAct">Contraseña actual</label><input type="password" id="pwAct" class="form-control" autocomplete="current-password"></div>
+      <div class="mb-2"><label class="form-label" for="pwNew">Nueva contraseña</label><input type="password" id="pwNew" class="form-control" autocomplete="new-password"></div>
+      <div class="mb-3"><label class="form-label" for="pwNew2">Repetir nueva contraseña</label><input type="password" id="pwNew2" class="form-control" autocomplete="new-password"></div>
+      <div id="pwMsg"></div><button class="btn btn-upap w-100" id="pwBtn">Actualizar contraseña</button>
+    </div></div></div>
+    <div class="col-12"><div class="card"><div class="card-body"><h5>Carnet estudiantil</h5>
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3"><button class="btn btn-upap btn-sm" id="btnCarnet"><i class="mdi mdi-printer-outline"></i> Imprimir carnet</button><span class="small text-muted" id="carnetHint"></span></div>
+      <div class="carnet-pair overflow-auto" id="carnetBox"></div>
+      <p class="small text-muted mt-3 mb-0">Se imprime en tamaño real (85,6 x 54 mm, formato tarjeta). Recortá por el borde y plastificá si querés.</p>
+    </div></div></div></div>
+  </section>
 </main>
+
+<div class="modal fade" id="onbModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Bienvenido/a a la Intranet UPAP</h5></div>
+  <div class="modal-body">
+    <div id="onbPw"><p>Por seguridad, elegí una contraseña personal antes de continuar.</p>
+      <div class="mb-2"><label class="form-label" for="onbP1">Nueva contraseña</label><input id="onbP1" type="password" class="form-control" autocomplete="new-password"></div>
+      <div class="mb-3"><label class="form-label" for="onbP2">Repetir contraseña</label><input id="onbP2" type="password" class="form-control" autocomplete="new-password"></div></div>
+    <div id="onbCons" class="form-check"><input class="form-check-input" type="checkbox" id="onbOk"><label class="form-check-label small" for="onbOk">Autorizo el tratamiento de mis datos personales y de mi fotografía por la UPAP, exclusivamente con fines académicos y administrativos (matrícula, calificaciones, carnet estudiantil).</label></div>
+    <div id="onbMsg" class="mt-3"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-upap" id="onbBtn">Continuar</button></div>
+</div></div></div>
+
+<div class="modal fade" id="notifModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Notificaciones</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body p-0"><div id="notifList" class="list-group list-group-flush"></div></div>
+  <div class="modal-footer"><button class="btn btn-outline-secondary btn-sm" id="notifAll">Marcar todas como leídas</button></div>
+</div></div></div>
+
+<div id="printArea"></div>
 
 <div class="modal fade" id="msgModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down"><div class="modal-content">
   <div class="modal-header"><div><h5 class="modal-title" id="msgTitle"></h5><small class="text-muted" id="msgDate"></small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
-  <div class="modal-body"><div id="msgBody" style="white-space:pre-line"></div></div>
+  <div class="modal-body"><div id="msgBody" style="white-space:pre-line"></div><div id="msgLinks" class="mt-3"></div></div>
   <div class="modal-footer"><button class="btn btn-upap" data-bs-dismiss="modal">Cerrar</button></div>
 </div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
 <script>
 /* ---- Sesión ---- */
@@ -217,8 +297,6 @@ const sb = window.supabase.createClient(
    ===================================================================== */
 const DB = {
   '2026.2': { // 10º Semestre (Atual)
-    cal: [['Clínica Médica III','2026-09-10',100,5,'Ordinario'],['Clínica Quirúrgica III','2026-09-15',95,4,'Ordinario'],['Pediatría II','2026-09-20',88,5,'Ordinario'],['Oncología II','2026-09-22',92,4,'Ordinario'],['Medicina Tropical','2026-10-02',85,3,'Ordinario']],
-    asis: [['Clínica Médica III', 96],['Clínica Quirúrgica III', 91],['Pediatría II', 84],['Oncología II', 88]],
     hor: {'07:00':['Rotación: Clínica Médica','Rotación: Cirugía','Rotación: Pediatría','Rotación: Clínica Médica','Libre'],'10:00':['Clases Teóricas','Oncología II','Medicina Tropical','Oftalmología II','Seminario'],'14:00':['Libre','Práctica Hospitalaria','Libre','Práctica Hospitalaria','Libre']},
     avisos: [['Inscripción para el Internado (6º Año)','2026-10-15','El período de solicitud comienza la próxima semana.',`Estimado/a alumno/a:
 
@@ -242,111 +320,48 @@ Atentamente,
 Cuenta Corriente - UPAP`]]
   },
   '2026.1': { // 9º Semestre
-    cal: [['Fisiopatología Médica IV','2026-03-10',100,4,'Ordinario'],['Radiología e Imagen II','2026-04-15',95,5,'Ordinario'],['Anatomía Patológica III','2026-05-05',90,3,'Ordinario'],['Salud Materno Infantil III','2026-06-20',85,4,'Ordinario']],
-    asis: [['Fisiopatología IV', 95],['Radiología II', 100],['Anatomía Patológica III', 82],['Salud Materno Infantil III', 78]],
     hor: {'08:00':['Fisiopatología IV','Radiología II','Anatomía Patológica','Fisiopatología IV','Libre'],'11:00':['Salud Materno Infantil','','Salud Materno Infantil','','Patología Quirúrgica']},
     avisos: [['Cierre de Actas 2026.1','2026-06-30','Las notas finales ya fueron cargadas.'],['Exámenes Finales','2026-06-25','Consultar calendario.']]
   },
   '2025.2': { // 8º Semestre
-    cal: [['Farmacología III','2025-09-10',100,5,'Ordinario'],['Fisiopatología Médica I','2025-10-15',95,4,'Ordinario'],['Radiología e Imagen I','2025-11-05',92,5,'Ordinario'],['Anatomía Patológica I','2025-11-10',88,2,'Ordinario'],['Anatomía Patológica I','2025-12-01',88,4,'Extraordinario']],
-    asis: [['Farmacología III', 100],['Fisiopatología I', 92],['Radiología I', 90],['Anatomía Patológica I', 85]],
     hor: {'07:00':['Farmacología III','Fisiopatología I','Radiología I','Farmacología III','Libre'],'09:00':['Anatomía Patológica I','','Anatomía Patológica I','','Fisiopatología I']},
     avisos: [['Bienvenidos al 4º Año','2025-07-20','Inicio de clases del nuevo año académico.']]
   },
   '2025.1': { // 7º Semestre
-    cal: [['Semiología Médica IV','2025-03-10',100,5,'Ordinario'],['Fisiopatología Médica II','2025-04-15',95,4,'Ordinario'],['Anatomía Patológica II','2025-05-05',92,4,'Ordinario'],['Patología Quirúrgica I','2025-06-10',88,4,'Ordinario']],
-    asis: [['Semiología IV', 100],['Fisiopatología II', 92],['Anatomía Patológica II', 90],['Patología Quirúrgica I', 85]],
     hor: {'07:00':['Semiología IV','Fisiopatología II','Anatomía Patológica II','Patología Quirúrgica I','Libre'],'10:00':['','Semiología IV','','Semiología IV','']},
     avisos: [['Inicio de semestre','2025-02-20','Cronograma de evaluaciones disponible.']]
   },
   '2024.2': { // 6º Semestre
-    cal: [['Semiología Médica I','2024-09-10',100,5,'Ordinario'],['Farmacología I','2024-10-15',95,4,'Ordinario'],['Radiología General','2024-11-05',92,4,'Ordinario'],['Microbiología IV','2024-11-20',88,4,'Ordinario']],
-    asis: [['Semiología I', 98],['Farmacología I', 94],['Radiología General', 88],['Microbiología IV', 80]],
     hor: {'08:00':['Semiología I','Farmacología I','Radiología General','Microbiología IV','Libre'],'11:00':['','Semiología I','','Farmacología I','']},
     avisos: [['Prácticas Hospitalarias','2024-08-15','Asignación de guardias en el Hospital de Clínicas.']]
   },
   '2024.1': { // 5º Semestre
-    cal: [['Fisiología Humana V','2024-03-10',100,4,'Ordinario'],['Bioquímica II','2024-04-15',95,5,'Ordinario'],['Fisioterapia II','2024-05-05',92,4,'Ordinario'],['Historia de la Medicina','2024-06-10',100,5,'Ordinario']],
-    asis: [['Fisiología V', 95],['Bioquímica II', 90],['Fisioterapia II', 92],['Historia de la Medicina', 100]],
     hor: {'07:00':['Fisiología V','Bioquímica II','Fisioterapia II','Historia de la Medicina','Libre'],'09:00':['','Fisiología V','','Bioquímica II','']},
     avisos: [['Bienvenidos al 3º Año','2024-02-20','Inicio de clases.']]
   },
   '2023.2': { // 4º Semestre
-    cal: [['Microbiología IV','2023-09-10',100,4,'Ordinario'],['Fisiología Humana IV','2023-10-15',95,5,'Ordinario'],['Biofísica II','2023-11-05',92,4,'Ordinario'],['Medicina Familiar','2023-11-20',88,4,'Ordinario']],
-    asis: [['Microbiología IV', 100],['Fisiología IV', 92],['Biofísica II', 88],['Medicina Familiar', 95]],
     hor: {'08:00':['Microbiología IV','Fisiología IV','Biofísica II','Medicina Familiar','Libre'],'10:00':['','Microbiología IV','','Fisiología IV','']},
     avisos: [['Actualización de datos','2023-08-01','Completar formulario de salud.']]
   },
   '2023.1': { // 3º Semestre
-    cal: [['Anatomía Humana III','2023-03-10',100,5,'Ordinario'],['Histología IV','2023-04-15',95,4,'Ordinario'],['Bioquímica I','2023-05-05',92,4,'Ordinario'],['Fisiología Humana I','2023-06-10',88,3,'Ordinario']],
-    asis: [['Anatomía III', 95],['Histología IV', 90],['Bioquímica I', 85],['Fisiología I', 88]],
     hor: {'07:00':['Anatomía III','Histología IV','Bioquímica I','Fisiología I','Libre'],'09:00':['','Anatomía III','','Histología IV','']},
     avisos: [['Inicio del 2º Año','2023-02-20','Bienvenidos.']]
   },
   '2022.2': { // 2º Semestre
-    cal: [['Anatomía Humana II','2022-09-10',100,4,'Ordinario'],['Histología II','2022-10-15',95,5,'Ordinario'],['Química General II','2022-11-05',92,4,'Ordinario'],['Psicología General','2022-11-20',100,5,'Ordinario']],
-    asis: [['Anatomía II', 90],['Histología II', 95],['Química II', 88],['Psicología', 100]],
     hor: {'08:00':['Anatomía II','Histología II','Química II','Psicología','Libre'],'10:00':['','Anatomía II','','Histología II','']},
     avisos: [['Resultados Primer Semestre','2022-07-15','Consultar calificaciones.']]
   },
   '2022.1': { // 1º Semestre
-    cal: [['Anatomía Humana I','2022-03-10',100,4,'Ordinario'],['Histología I','2022-04-15',95,4,'Ordinario'],['Química General I','2022-05-05',92,3,'Ordinario'],['Metodología de la Investigación','2022-06-10',100,5,'Ordinario']],
-    asis: [['Anatomía I', 95],['Histología I', 90],['Química I', 80],['Metodología', 100]],
     hor: {'07:00':['Anatomía I','Histología I','Química I','Metodología','Libre'],'09:00':['','Anatomía I','','Histología I','']},
     avisos: [['Bienvenidos a la UPAP','2022-02-20','Inicio de clases para la carrera de Medicina.']]
   }
 };
 
-/* ---- Profesores (ficticios) ---- */
-const PROFS=['Dr. Carlos Benítez','Dra. Liz Giménez','Dr. Marcelo Ortiz','Dra. Patricia Duarte','Dr. Ramón Acosta','Dra. Natalia Villalba','Dr. Gustavo Báez','Dra. Silvia Cabral','Dr. Alberto Fleitas','Dra. Rocío Martínez','Dr. Fabio Romero','Dra. Mirta Samudio','Dr. Julio Cáceres','Dra. Andrea Ferreira','Dr. Héctor Servín','Dra. Lorena Insfrán'];
-const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const profDe=m=>PROFS[hash(m.replace(/\s+(I{1,3}|IV|V|VI)$/,''))%PROFS.length];
-
-/* ---- Notas: parciales, recuperatorio, final ordinario, complementario ---- */
 const nota=p=>p<60?1:p<71?2:p<81?3:p<91?4:5;
-const MID={1:52,2:65,3:76,4:86,5:95};
-const cl=x=>Math.max(0,Math.min(100,Math.round(x)));
-function buildRows(per,cal,asis){
-  const by={}; cal.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));
-  return Object.entries(by).map(([mat,rs],i)=>{
-    const ord=rs.find(r=>r[4]==='Ordinario'), ext=rs.find(r=>r[4]!=='Ordinario');
-    const N=ext?ext[3]:ord[3], R=rng(hash(per+mat)), jit=k=>(R()*2-1)*k;
-    const T=ext?MID[1]:MID[N]+jit(2), avgP=T+jit(6);
-    let p=[cl(avgP+jit(7))]; p[1]=cl(2*avgP-p[0]);
-    let rec=null;
-    if(ext||(N<=4&&R()<(N<=3?.6:.3))){
-      const w=R()<.5?0:1; p[w]=cl(40+R()*18); p[1-w]=cl(Math.max(T,62)+R()*8);
-      rec=[w+1,cl(60+R()*8)];
-    }
-    const pe=[...p]; if(rec) pe[rec[0]-1]=Math.max(p[rec[0]-1],rec[1]);
-    const fo=cl((T-.4*(pe[0]+pe[1])/2)/.6);
-    const pf=Math.round(.4*(pe[0]+pe[1])/2+.6*fo);
-    const compl=ext?cl(MID[ext[3]]+jit(2)):null;
-    const fin=ext?compl:pf;
-    return {m:mat,prof:profDe(mat),asist:(asis[i]?asis[i][1]:rs[0][2]),p1:p[0],p2:p[1],rec,fo,compl,
-            fecha:(ext||ord)[1],nota:nota(fin)};
-  });
-}
+const STATIC=DB;
+let currentData={per:'',rows:[],cta:[],hor:{},avisos:[]}, PERS=[], ALL={}, PROFILE={}, SESSION=null;
 
-/* ---- Pagos: matrícula en enero, cuota todos los meses (feb-dic) ---- */
-const MATR=[1000000,1200000,1300000,1400000,1500000], CUOTA=[1500000,1600000,1700000,1800000,2000000];
-const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-function buildCta(per){
-  const [y,sem]=per.split('.').map(Number), a=y-2022, R=rng(hash('cta'+per)), out=[], pad=n=>String(n).padStart(2,'0');
-  const add=(c,mes,imp)=>{
-    const v=`${y}-${pad(mes)}-${mes===1?'05':'10'}`, paid=v<='2026-10-31'; let pago=null;
-    if(paid){const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+Math.floor(R()*8)-2);pago=d.toISOString().slice(0,10)}
-    out.push([c,v,imp,paid?'Pagado':'Pendiente',pago]);
-  };
-  if(sem===1){add(`Matrícula ${a+1}º Año`,1,MATR[a]);for(let m=2;m<=6;m++)add(`Cuota ${m-1} - ${MES[m-1]}`,m,CUOTA[a]);}
-  else for(let m=7;m<=12;m++)add(`Cuota ${m-1} - ${MES[m-1]}`,m,CUOTA[a]);
-  return out;
-}
-Object.entries(DB).forEach(([per,d])=>{d.rows=buildRows(per,d.cal,d.asis);d.cta=buildCta(per);});
-
-let currentData = DB['2026.2'];
-const fmt=n=>n.toLocaleString('es-PY'), fd=d=>d.split('-').reverse().join('/');
+const fmt=n=>n.toLocaleString('es-PY'), fd=d=>d?d.split('-').reverse().join('/'):'';
 const $=id=>document.getElementById(id);
 
 /* ---- Navegação ---- */
@@ -364,20 +379,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setSide(false)});
 
 /* ---- Renderizações Dinâmicas ---- */
 let page=1;
+const nb=n=>n==null?'<span class="badge badge-wait">-</span>':`<span class="badge ${n>=2?'badge-ok':'badge-no'}">${n}</span>`;
+const sit=n=>n==null?'<span class="badge badge-wait">En curso</span>':`<span class="badge ${n>=2?'badge-ok':'badge-no'}">${n>=2?'Aprobado':'Reprobado'}</span>`;
 const dash='<span class="text-muted">-</span>';
-const pc=v=>v==null?dash:`<span class="${v<60?'text-danger':''}">${v}</span>`;
+const pv=(v,max)=>v==null?dash:`<span class="${v/max<.6?'text-danger':''}">${v}</span>`;
+const hb=r=>!r.hab?dash:r.hab.habilitado?'<span class="badge badge-ok">Habilitado</span>':`<span class="badge badge-no">No habilitado</span><small class="text-muted d-block">${esc(r.hab.motivo||'')}</small>`;
 const pn=v=>v==null?dash:`${pc(v)} <small class="text-muted">(${nota(v)})</small>`;
 function renderCal(){
   const q=$('calQ').value.toLowerCase(), len=+$('calLen').value;
   const rows=currentData.rows.filter(r=>(r.m+' '+r.prof).toLowerCase().includes(q));
   const pages=Math.max(1,Math.ceil(rows.length/len)); page=Math.min(page,pages);
   const s=(page-1)*len, cur=rows.slice(s,s+len);
-  $('calBody').innerHTML=cur.map(r=>`<tr><td><b>${r.m}</b><br><small class="text-muted">${r.prof}</small></td><td>${r.asist}%</td>
-    <td>${pc(r.p1)}</td><td>${pc(r.p2)}</td><td>${r.rec?pc(r.rec[1])+` <small class="text-muted">(P${r.rec[0]})</small>`:dash}</td>
-    <td>${pn(r.fo)}</td><td>${pn(r.compl)}</td><td>${fd(r.fecha)}</td>
-    <td><span class="badge ${r.nota>=2?'badge-ok':'badge-no'}">${r.nota}</span></td>
-    <td><span class="badge ${r.nota>=2?'badge-ok':'badge-no'}">${r.nota>=2?'Aprobado':'Reprobado'}</span></td></tr>`).join('')
-    ||'<tr><td colspan="10" class="text-center text-muted">Sin resultados</td></tr>';
+  $('calBody').innerHTML=cur.map(r=>`<tr><td><b>${esc(r.m)}</b><br><small class="text-muted">${esc(r.prof)}</small></td><td>${r.asist==null?'-':r.asist+'%'}</td>
+    <td>${pv(r.p1,20)}</td><td>${pv(r.p2,20)}</td><td>${pv(r.oral,5)}</td><td>${pv(r.prac,5)}</td>
+    <td>${r.rec?pv(r.rec[1],20)+` <small class="text-muted">(P${r.rec[0]})</small>`:dash}</td>
+    <td>${r.proceso==null?dash:`<b class="${r.proceso<30?'text-danger':''}">${r.proceso}</b>`}</td><td>${hb(r)}</td>
+    <td>${pv(r.fo,50)}</td><td>${pv(r.compl,50)}</td><td>${r.total==null?dash:r.total}</td>
+    <td>${nb(r.nota)}</td><td>${sit(r.nota)}</td></tr>`).join('')
+    ||'<tr><td colspan="14" class="text-center text-muted">Sin resultados</td></tr>';
   $('calInfo').textContent=`Mostrando ${rows.length?s+1:0} a ${s+cur.length} de ${rows.length} registros`;
   $('calPag').innerHTML=Array.from({length:pages},(_,i)=>`<button class="btn ${i+1===page?'btn-upap':'btn-outline-secondary'}" data-p="${i+1}">${i+1}</button>`).join('');
   $('calPag').querySelectorAll('button').forEach(b=>b.onclick=()=>{page=+b.dataset.p;renderCal()});
@@ -385,24 +404,26 @@ function renderCal(){
 
 function renderAll() {
   const D=currentData, n=D.rows.length, hoy=new Date().toISOString().slice(0,10);
-  const prom=n?(D.rows.reduce((a,r)=>a+r.nota,0)/n).toFixed(1):'0.0';
-  const asi=n?Math.round(D.rows.reduce((a,r)=>a+r.asist,0)/n):0;
+  const cn=D.rows.filter(r=>r.nota!=null), ca=D.rows.filter(r=>r.asist!=null);
+  const prom=cn.length?(cn.reduce((a,r)=>a+r.nota,0)/cn.length).toFixed(1):'-';
+  const asi=ca.length?Math.round(ca.reduce((a,r)=>a+r.asist,0)/ca.length):0;
   const pend=D.cta.filter(r=>r[3]==='Pendiente').reduce((a,r)=>a+r[2],0);
   const st=(i,v,l)=>`<div class="col-6 col-lg-3"><div class="card stat"><div class="card-body d-flex align-items-center gap-3"><i class="mdi ${i}"></i><div><div class="n">${v}</div><div class="text-muted small">${l}</div></div></div></div></div>`;
   $('stats').innerHTML=st('mdi-star-outline',prom,'Promedio')+st('mdi-calendar-check-outline',asi+'%','Asistencia')+st('mdi-book-education-outline',n,'Materias')+st('mdi-cash',fmt(pend),'Saldo pendiente');
   $('hoy').innerHTML=Object.entries(D.hor).map(([h,d])=>d[0]&&d[0]!=='Libre'?`<div class="d-flex gap-3 py-2 border-bottom"><b class="tt">${h}</b><span>${d[0]}</span></div>`:'').join('');
   $('avisosMini').innerHTML=D.avisos.slice(0,2).map((a,i)=>`<a href="#" data-av="${i}" class="d-block mb-2 text-reset"><b>${a[0]}</b><br><small class="text-muted">${fd(a[1])} - Leer mensaje</small></a>`).join('');
-  $('asis').innerHTML=D.rows.map(r=>`<div class="mb-3"><div class="d-flex justify-content-between"><span>${r.m}<small class="text-muted d-block">${r.prof}</small></span><b>${r.asist}%</b></div>
-    <div class="progress" style="height:8px"><div class="progress-bar ${r.asist<75?'bg-danger':'bg-success'}" style="width:${r.asist}%"></div></div></div>`).join('');
+  $('asis').innerHTML=D.rows.map(r=>`<div class="mb-3"><div class="d-flex justify-content-between"><span>${r.m}<small class="text-muted d-block">${r.prof}</small></span><b>${r.asist==null?'-':r.asist+'%'}</b></div>
+    <div class="progress" style="height:8px"><div class="progress-bar ${(r.asist||0)<75?'bg-danger':'bg-success'}" style="width:${r.asist||0}%"></div></div></div>`).join('');
   $('horBody').innerHTML=Object.entries(D.hor).map(([h,d])=>`<tr><th>${h}</th>${d.map(x=>`<td>${x||'<span class="text-muted">-</span>'}</td>`).join('')}</tr>`).join('');
   const tot=D.cta.reduce((a,r)=>a+r[2],0);
   $('ctaStats').innerHTML=st('mdi-cash-check',fmt(tot-pend),'Pagado (Gs.)')+st('mdi-cash-clock',fmt(pend),'Pendiente (Gs.)');
-  $('ctaBody').innerHTML=D.cta.map(r=>{
+  $('ctaBody').innerHTML=D.cta.map((r,i)=>{
     const venc=r[3]==='Pendiente'&&r[1]<hoy;
     return `<tr><td>${r[0]}</td><td>${fd(r[1])}</td><td class="text-end">${fmt(r[2])}</td><td>${r[4]?fd(r[4]):dash}</td>
-    <td><span class="badge ${r[3]==='Pagado'?'badge-ok':venc?'badge-no':'badge-wait'}">${venc?'Vencido':r[3]}</span></td></tr>`}).join('');
+    <td><span class="badge ${r[3]==='Pagado'?'badge-ok':venc?'badge-no':'badge-wait'}">${venc?'Vencido':r[3]}</span></td>
+    <td>${r[3]==='Pagado'?`<button class="btn btn-sm btn-outline-secondary" data-recibo="${i}"><i class="mdi mdi-printer-outline"></i> Recibo</button>`:''}</td></tr>`}).join('');
   $('avisosFull').innerHTML=`<div class="list-group list-group-flush">${D.avisos.map((a,i)=>`<a href="#" data-av="${i}" class="list-group-item list-group-item-action py-3"><div class="d-flex justify-content-between gap-2"><b>${a[0]}</b><small class="text-muted text-nowrap">${fd(a[1])}</small></div><div class="text-muted">${a[2]}</div></a>`).join('')}</div>`;
-  renderCal(); renderSolForm();
+  renderCal(); renderSolForm(); renderHab();
 }
 
 /* ---- Utilidades ---- */
@@ -412,9 +433,27 @@ const today=()=>new Date().toISOString().slice(0,10);
 const stat=(i,v,l)=>`<div class="col-6 col-lg-3"><div class="card stat"><div class="card-body d-flex align-items-center gap-3"><i class="mdi ${i}"></i><div><div class="n">${v}</div><div class="text-muted small">${l}</div></div></div></div></div>`;
 
 /* ---- Modal de mensaje (avisos, solicitudes) ---- */
-function openMsg(title,fecha,body){
-  $('msgTitle').textContent=title;$('msgDate').textContent=fecha;$('msgBody').textContent=body;
+function openMsg(title,fecha,body,links){
+  $('msgTitle').textContent=title;$('msgDate').textContent=fecha;$('msgBody').textContent=body;$('msgLinks').innerHTML=links||'';
   bootstrap.Modal.getOrCreateInstance($('msgModal')).show();
+}
+async function signedLinks(items){
+  const out=[];
+  for(const it of items){const {data}=await sb.storage.from('adjuntos').createSignedUrl(it.path,3600);
+    if(data)out.push(`<a class="btn btn-sm btn-outline-secondary me-1 mb-1" href="${data.signedUrl}" target="_blank" rel="noopener"><i class="mdi mdi-paperclip"></i> ${esc(it.name)}</a>`)}
+  return out.join('');
+}
+async function subirAdjuntos(files){
+  if(files.length>3)throw new Error('Podés adjuntar hasta 3 archivos.');
+  const uid=SESSION.user.id,folder=`${uid}/sol-${(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()}`,out=[];
+  for(const f of files){
+    if(f.size>5*1024*1024)throw new Error(`"${f.name}" supera los 5 MB.`);
+    if(!/^(application\/pdf|image\/(jpeg|png))$/.test(f.type))throw new Error(`"${f.name}": solo PDF, JPG o PNG.`);
+    const path=`${folder}/${f.name.replace(/[^\w.\-]+/g,'_')}`;
+    const {error}=await sb.storage.from('adjuntos').upload(path,f,{contentType:f.type}); if(error)throw error;
+    out.push({path,name:f.name});
+  }
+  return out;
 }
 const avisoBody=a=>a[3]||`Estimado/a alumno/a:\n\n${a[2]}\n\nPara más información, comunicate con Secretaría Académica o iniciá una solicitud desde el módulo Solicitudes.\n\nAtentamente,\nSecretaría Académica - UPAP`;
 
@@ -426,7 +465,8 @@ const TIPOS=[['Constancia de alumno regular','Secretaría Académica','24 hs há
 ['Revisión de examen o nota','Coordinación de Carrera','5 días hábiles',1],['Cambio de turno o sección','Coordinación de Carrera','5 días hábiles',0],
 ['Equivalencia o convalidación de materias','Coordinación de Carrera','15 días hábiles',0],['Justificación de inasistencia','Atención al Estudiante (ATE)','3 días hábiles',1],
 ['Beca o exoneración de aranceles','Atención al Estudiante (ATE)','15 días hábiles',0],['Duplicado de carnet estudiantil','Atención al Estudiante (ATE)','5 días hábiles',0],
-['Constancia de pagos y aranceles','Cuenta Corriente','24 hs hábiles',0],['Plan de pago o fraccionamiento de deuda','Cuenta Corriente','5 días hábiles',0]];
+['Constancia de pagos y aranceles','Cuenta Corriente','24 hs hábiles',0],['Plan de pago o fraccionamiento de deuda','Cuenta Corriente','5 días hábiles',0],
+['Informar un pago (adjuntar comprobante)','Cuenta Corriente','48 hs hábiles',0]];
 let SOL=[];
 const EST={Pendiente:'badge-wait','En proceso':'badge-info',Entregada:'badge-ok',Aprobada:'badge-ok',Rechazada:'badge-no'};
 function renderSolForm(){
@@ -479,18 +519,18 @@ function renderAg(){
 /* ---- Plan de estudios y perfil ---- */
 function renderPlan(){
   let ap=0,tot=0,sum=0;
-  const cards=Object.keys(DB).sort().map((p,i)=>{const rs=DB[p].rows;rs.forEach(r=>{tot++;sum+=r.nota;if(r.nota>=2)ap++});
-    return `<div class="card mb-3"><div class="card-body"><h6>${i+1}º Semestre <small class="text-muted">(${p})</small></h6><div class="table-responsive"><table class="table table-sm mb-0"><tbody>${
-      rs.map(r=>`<tr><td>${r.m}<small class="text-muted d-block">${r.prof}</small></td><td class="text-end"><span class="badge ${r.nota>=2?'badge-ok':'badge-no'}">${r.nota}</span></td></tr>`).join('')}</tbody></table></div></div></div>`}).join('');
-  $('planBody').innerHTML=`<div class="row g-3 mb-3">${stat('mdi-check-decagram-outline',ap+'/'+tot,'Materias aprobadas')+stat('mdi-star-outline',(sum/tot).toFixed(1),'Promedio acumulado')}</div>`+cards;
+  const cards=PERS.slice().reverse().map(p=>{const rs=ALL[p].rows;rs.forEach(r=>{if(r.nota!=null){tot++;sum+=r.nota;if(r.nota>=2)ap++}});
+    return `<div class="card mb-3"><div class="card-body"><h6>${semNum(p)}º Semestre <small class="text-muted">(${p})</small></h6>${rs.length?`<div class="table-responsive"><table class="table table-sm mb-0"><tbody>${
+      rs.map(r=>`<tr><td>${esc(r.m)}<small class="text-muted d-block">${esc(r.prof)}</small></td><td class="text-end">${nb(r.nota)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="text-muted small">Sin materias cargadas.</div>'}</div></div>`}).join('');
+  $('planBody').innerHTML=`<div class="row g-3 mb-3">${stat('mdi-check-decagram-outline',ap+'/'+tot,'Materias aprobadas')+stat('mdi-star-outline',tot?(sum/tot).toFixed(1):'-','Promedio acumulado')}</div>`+(cards||'<div class="text-muted">Todavía no hay materias cargadas.</div>');
 }
-function renderPerfil(ci){
-  const f=[['Nombre y apellido','Alumno de Prueba'],['N° de documento',ci],['Carrera','Medicina'],['Sede','Asunción'],['Año de ingreso','2022'],['Situación','Alumno regular'],['Correo institucional',ci+'@upap.edu.py'],['Teléfono','(0981) 000-000']];
+function renderPerfil(){
+  const P=PROFILE,f=[['Nombre y apellido',P.nombre||'-'],['N° de documento',P.ci||'-'],['Carrera',P.carrera||'Medicina'],['N° de matrícula',P.matricula||'-'],['Sede','Asunción'],['Año de ingreso',P.ingreso||'-'],['Situación','Alumno regular'],['Correo de acceso',P.email||SESSION.user.email]];
   $('perfilBody').innerHTML=f.map(x=>`<tr><th class="text-muted fw-normal" style="width:40%">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('');
 }
 
 function initExtra(ci){
-  renderPlan();renderPerfil(ci);renderSol();
+  renderSol();
   $('agDep').innerHTML=Object.keys(DEP).map(d=>`<option>${d}</option>`).join('');
   const motivos=()=>{$('agMot').innerHTML=DEP[$('agDep').value].map(m=>`<option>${m}</option>`).join('');fillHoras()};
   $('agDep').onchange=motivos;$('agFecha').onchange=fillHoras;motivos();
@@ -499,10 +539,12 @@ function initExtra(ci){
   $('solTipo').onchange=solInfo;
   $('solEnviar').onclick=async()=>{
     const t=TIPOS[+$('solTipo').value],btn=$('solEnviar'); btn.disabled=true;
-    const {data,error}=await sb.from('solicitudes').insert({tipo:t[0],dependencia:t[1],plazo:t[2],materia:t[3]?$('solMat').value:null,obs:$('solObs').value.trim()||null}).select().single();
+    let adj=[];
+    try{adj=await subirAdjuntos([...$('solFiles').files]);}catch(er){btn.disabled=false;return fail('solMsg',er);}
+    const {data,error}=await sb.from('solicitudes').insert({tipo:t[0],dependencia:t[1],plazo:t[2],materia:t[3]?$('solMat').value:null,obs:$('solObs').value.trim()||null,adjuntos:adj}).select().single();
     btn.disabled=false;
     if(error)return fail('solMsg',error);
-    $('solObs').value='';
+    $('solObs').value='';$('solFiles').value='';
     $('solMsg').innerHTML=`<div class="alert alert-success py-2 small">Solicitud N° ${nro(data)} enviada a ${t[1]}. El estado se actualiza acá apenas la atiendan.</div>`;
     loadSol();
   };
@@ -518,7 +560,9 @@ function initExtra(ci){
   document.addEventListener('click',async e=>{
     const a=e.target.closest('[data-av]');if(a){e.preventDefault();const x=currentData.avisos[+a.dataset.av];openMsg(x[0],fd(x[1]),avisoBody(x));return;}
     const s=e.target.closest('[data-sol]');if(s){const x=SOL[+s.dataset.sol];
-      openMsg(x.tipo,fd(x.created_at.slice(0,10)),`Solicitud N° ${nro(x)}\nDependencia: ${x.dependencia}\nEstado: ${x.estado}\nPlazo estimado: ${x.plazo||'-'}${x.materia?'\nMateria: '+x.materia:''}\n\nTu observación:\n${x.obs||'Sin observaciones.'}\n\nRespuesta de la dependencia:\n${x.respuesta||'Todavía sin respuesta.'}`);return;}
+      const items=[...(x.adjuntos||[])]; if(x.documento_path)items.push({path:x.documento_path,name:'Documento de respuesta: '+(x.documento_nombre||'descargar')});
+      openMsg(x.tipo,fd(x.created_at.slice(0,10)),`Solicitud N° ${nro(x)}\nDependencia: ${x.dependencia}\nEstado: ${x.estado}\nPlazo estimado: ${x.plazo||'-'}${x.materia?'\nMateria: '+x.materia:''}\n\nTu observación:\n${x.obs||'Sin observaciones.'}\n\nRespuesta de la dependencia:\n${x.respuesta||'Todavía sin respuesta.'}`,items.length?'Cargando archivos...':'');
+      if(items.length)signedLinks(items).then(h=>{$('msgLinks').innerHTML='<div class="small text-muted mb-1">Archivos</div>'+h});return;}
     const c=e.target.closest('[data-cancel]');if(c){
       const {error}=await sb.from('agendamientos').update({estado:'Cancelado'}).eq('id',+c.dataset.cancel);
       if(error)return fail('agMsg',error); loadAg();fillHoras();}
@@ -526,39 +570,251 @@ function initExtra(ci){
   loadSol();loadAg();
   sb.channel('mis-datos')
     .on('postgres_changes',{event:'*',schema:'public',table:'solicitudes'},loadSol)
-    .on('postgres_changes',{event:'*',schema:'public',table:'agendamientos'},loadAg).subscribe();
+    .on('postgres_changes',{event:'*',schema:'public',table:'agendamientos'},loadAg)
+    .on('postgres_changes',{event:'*',schema:'public',table:'calificaciones'},loadAcad)
+    .on('postgres_changes',{event:'*',schema:'public',table:'asistencia'},loadAcad)
+    .on('postgres_changes',{event:'*',schema:'public',table:'pagos'},loadAcad).subscribe();
   window.addEventListener('focus',()=>{loadSol();loadAg();});
 }
 
 /* ---- Eventos ---- */
 $('calQ').oninput=()=>{page=1;renderCal()};$('calLen').onchange=()=>{page=1;renderCal()};
 
-// Evento do Seletor de Convocatória
-$('selectConvocatoria').onchange = (e) => {
-  const periodo = e.target.value;
-  currentData = DB[periodo];
-  
-  // Atualiza a faixa de aviso amarela
-  const isCurrent = periodo === '2026.2';
-  $('ribbonPeriodo').innerHTML = `<i class="mdi mdi-information-outline"></i> Mostrando datos de la convocatoria: <b>${periodo}</b> ${isCurrent ? '(Actual)' : '(Histórico)'}`;
-  
-  // Re-renderiza todos os dados
+/* ---- Datos académicos desde Supabase ---- */
+let ACAD_ERR='';
+async function loadAcad(){
+  const [c,a,p,h]=await Promise.all([sb.from('calificaciones').select('*').order('materia'),sb.from('asistencia').select('*'),sb.from('pagos').select('*').order('vencimiento'),sb.from('v_habilitacion').select('*')]);
+  const err=c.error||a.error||p.error||h.error; ACAD_ERR=err?err.message:''; if(err)console.error(err);
+  ALL={}; const slot=per=>ALL[per]||(ALL[per]={rows:[],cta:[]}), am={}, hm={};
+  (a.data||[]).forEach(x=>am[x.periodo+'|'+x.materia]=x);
+  (h.data||[]).forEach(x=>hm[x.calificacion_id]=x);
+  (c.data||[]).forEach(r=>{const x=am[r.periodo+'|'+r.materia];
+    slot(r.periodo).rows.push({id:r.id,m:r.materia,prof:r.profesor||'-',asist:x&&x.total?Math.round(100*x.presentes/x.total):null,p1:r.p1,p2:r.p2,oral:r.oral,prac:r.practico,
+      rec:r.rec!=null?[r.rec_parcial||1,r.rec]:null,proceso:r.proceso,fo:r.fo,compl:r.compl,total:r.total,fecha:r.fecha,nota:r.nota,hab:hm[r.id]||null});});
+  (p.data||[]).forEach(x=>slot(x.periodo).cta.push([x.concepto,x.vencimiento,Number(x.importe),x.estado,x.fecha_pago,x.id,x.codigo]));
+  PERS=Object.keys(ALL).sort().reverse();
+  buildSelector(); renderPlan(); if($('carnetBox'))paintFoto(); if(typeof renderInsc==='function')renderInsc();
+}
+const semNum=per=>{const [y,s]=per.split('.').map(Number);const ing=PROFILE.ingreso||+PERS[PERS.length-1].slice(0,4);return (y-ing)*2+s};
+function buildSelector(){
+  const sel=$('selectConvocatoria'),prev=sel.value;
+  sel.innerHTML=PERS.length?PERS.map((p,i)=>`<option value="${p}">${p} - ${semNum(p)}º Semestre${i===0?' (Actual)':''}</option>`).join(''):'<option value="">Sin datos académicos</option>';
+  sel.value=PERS.includes(prev)?prev:(PERS[0]||'');
+  setPeriodo(sel.value);
+}
+function setPeriodo(per){
+  const d=ALL[per]||{rows:[],cta:[]}, st=STATIC[per]||STATIC['2026.2'];
+  currentData={per,rows:d.rows,cta:d.cta,hor:st.hor,avisos:st.avisos};
+  $('ribbonPeriodo').innerHTML=ACAD_ERR?`<i class="mdi mdi-alert-outline"></i> No se pudieron cargar los datos académicos: ${esc(ACAD_ERR)}`
+    :per?`<i class="mdi mdi-information-outline"></i> Mostrando datos de la convocatoria: <b>${per}</b> ${per===PERS[0]?'(Actual)':'(Histórico)'}`
+    :'<i class="mdi mdi-information-outline"></i> Todavía no tenés datos académicos cargados. Consultá en Secretaría.';
   renderAll();
+}
+$('selectConvocatoria').onchange=e=>setPeriodo(e.target.value);
+
+/* ---- Cambio de contraseña ---- */
+$('pwBtn').onclick=async()=>{
+  const a=$('pwAct').value,n=$('pwNew').value,c=$('pwNew2').value;
+  const msg=(t,ok)=>$('pwMsg').innerHTML=`<div class="alert alert-${ok?'success':'danger'} py-2 small">${t}</div>`;
+  if(!a||!n)return msg('Completá todos los campos.');
+  if(n.length<6)return msg('La nueva contraseña debe tener al menos 6 caracteres.');
+  if(n!==c)return msg('Las contraseñas nuevas no coinciden.');
+  if(n===a)return msg('La nueva contraseña debe ser distinta de la actual.');
+  $('pwBtn').disabled=true;
+  const {error:e1}=await sb.auth.signInWithPassword({email:SESSION.user.email,password:a});
+  if(e1){$('pwBtn').disabled=false;return msg('La contraseña actual es incorrecta.');}
+  const {error}=await sb.auth.updateUser({password:n});
+  $('pwBtn').disabled=false;
+  if(error)return msg('No se pudo actualizar: '+esc(error.message));
+  await sb.rpc('completar_onboarding',{p_consent:false});
+  $('pwAct').value=$('pwNew').value=$('pwNew2').value=''; msg('Contraseña actualizada correctamente.',true);
 };
 
-/* ---- Inicialização ---- */
+/* ---- Foto y carnet estudiantil ---- */
+let FOTO_URL='';
+async function resizeFoto(file){
+  const img=await new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i);URL.revokeObjectURL(u)};i.onerror=rej;i.src=u});
+  const W=300,H=400,c=document.createElement('canvas');c.width=W;c.height=H;
+  const r=Math.max(W/img.width,H/img.height),sw=W/r,sh=H/r,sx=(img.width-sw)/2,sy=Math.max(0,(img.height-sh)/3);
+  c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,W,H);
+  return new Promise(res=>c.toBlob(res,'image/jpeg',.85));
+}
+async function loadFoto(){
+  const {data,error}=await sb.storage.from('fotos').createSignedUrl(SESSION.user.id+'/foto.jpg',3600);
+  FOTO_URL=(!error&&data)?data.signedUrl:''; paintFoto();
+}
+function carnetData(){
+  const P=PROFILE,y=PERS.length?+PERS[0].slice(0,4):new Date().getFullYear();
+  return {nombre:(P.nombre||'Sin nombre').toUpperCase(),curso:P.carrera||'Medicina',sem:PERS.length?semNum(PERS[0])+'º Semestre':'-',mat:P.matricula||'-',ci:P.ci||'-',vence:`31/03/${y+1}`};
+}
+const verUrl=c=>new URL('verificar.html?c='+encodeURIComponent(c),location.href).href;
+const qr=t=>{try{return new QRious({value:t,size:200,level:'M'}).toDataURL()}catch(e){return ''}};
+function carnetHtml(){
+  const c=carnetData(),foto=FOTO_URL?`<img src="${FOTO_URL}" alt="Foto">`:'<i class="mdi mdi-account"></i>',q=PROFILE.codigo_verif?qr(verUrl(PROFILE.codigo_verif)):'';
+  return `<div class="carnet"><div class="c-head"><img src="https://intranet.upap.edu.py/assets/images/logo.png" alt="UPAP"><span>Universidad Politécnica y Artística del Paraguay</span></div>
+    <div class="c-body"><div class="c-foto">${foto}</div><div class="c-data"><div class="c-name">${esc(c.nombre)}</div>
+      <div><small>Curso</small><b>${esc(c.curso)}</b></div><div><small>Semestre</small><b>${c.sem}</b></div>
+      <div><small>Matrícula</small><b>${esc(c.mat)}</b></div><div><small>Fecha de validez</small><b>${c.vence}</b></div></div></div>
+    <div class="c-foot">CREDENCIAL ESTUDIANTIL</div></div>
+  <div class="carnet back"><div class="c-strip"></div><p>Esta credencial es personal e intransferible y acredita la condición de alumno/a regular de la UPAP durante su período de validez.</p>
+    <p>En caso de extravío, comunicarse con Secretaría Académica.</p><div class="c-sign">Firma del titular</div><div class="c-ci">C.I. N° ${esc(c.ci)}</div>
+    ${q?`<div class="c-qr"><img src="${q}" alt="QR"><span>Verificar</span></div>`:''}<div class="c-rep">Réplica académica - no oficial</div></div>`;
+}
+function paintFoto(){
+  $('perfilFoto').innerHTML=FOTO_URL?`<img src="${FOTO_URL}" alt="Mi foto">`:'<i class="mdi mdi-account"></i>';
+  $('carnetBox').innerHTML=carnetHtml();
+  const falta=!FOTO_URL?'Subí tu foto para poder imprimir el carnet.':!PROFILE.matricula?'Tu matrícula todavía no fue asignada. Consultá en Secretaría.':'';
+  $('btnCarnet').disabled=!!falta; $('carnetHint').textContent=falta;
+}
+$('fotoInput').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f)return;
+  const msg=(t,ok)=>$('fotoMsg').innerHTML=`<div class="alert alert-${ok?'success':'danger'} py-2 small mb-2">${t}</div>`;
+  if(!/^image\//.test(f.type))return msg('Elegí un archivo de imagen (JPG o PNG).');
+  if(f.size>10*1024*1024)return msg('La imagen es demasiado grande (máximo 10 MB).');
+  try{
+    msg('Subiendo foto...',true);
+    const blob=await resizeFoto(f);
+    const {error}=await sb.storage.from('fotos').upload(SESSION.user.id+'/foto.jpg',blob,{upsert:true,contentType:'image/jpeg'});
+    if(error)throw error;
+    await loadFoto(); msg('Foto actualizada.',true);
+  }catch(err){console.error(err);msg('No se pudo subir la foto: '+esc(err.message||err))}
+};
+$('btnCarnet').onclick=()=>{
+  $('printArea').innerHTML=carnetHtml(); document.body.classList.add('print-carnet');
+  setTimeout(()=>window.print(),150);
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-carnet'));
+
+/* ---- Habilitación para rendir los finales (Inicio) ---- */
+function renderHab(){
+  const D=currentData,pend=D.rows.filter(r=>r.fo==null&&r.compl==null);
+  if(!pend.length){$('habWrap').style.display='none';return;}
+  const h0=(pend.find(r=>r.hab)||{}).hab,ini=h0&&h0.inicio_finales?fd(h0.inicio_finales):'',seg=D.per.endsWith('.2');
+  const li=(ok,t)=>`<li class="${ok?'text-success':'text-danger'}"><i class="mdi ${ok?'mdi-check-circle':'mdi-close-circle'}"></i> ${t}</li>`;
+  const reqs=h0?`<ul class="list-unstyled small mb-3">${li(h0.cuotas_ok,'Cuotas al día')}${seg?li(h0.cuota_dic_ok,`Cuota de diciembre paga antes del inicio de las finales (${ini})`):''}</ul>`:'';
+  $('habCard').innerHTML=`<h6 class="mb-2">Habilitación para rendir los finales${ini?` <small class="text-muted">(inicio: ${ini})</small>`:''}</h6>
+    <p class="small text-muted mb-2">Requisitos: al menos 30 de 50 puntos de proceso en cada materia, cuotas al día${seg?' y la cuota de diciembre paga antes del inicio de las finales':''}.</p>${reqs}`
+    +pend.map(r=>`<div class="hab-item"><span>${esc(r.m)} <small class="text-muted">Proceso ${r.proceso==null?'-':r.proceso}/50</small></span><span class="text-end">${hb(r)}</span></div>`).join('');
+  $('habWrap').style.display='';
+}
+
+/* ---- Recibos de pago ---- */
+function printHtml(h){$('printArea').innerHTML=h;document.body.classList.add('print-carnet');setTimeout(()=>window.print(),200);}
+function reciboHtml(r){
+  const P=PROFILE,nr='R-'+(r[4]||'').slice(0,4)+'-'+String(r[5]).padStart(5,'0'),q=r[6]?qr(verUrl(r[6])):'';
+  return `<div class="recibo"><div class="rc-head"><img src="https://intranet.upap.edu.py/assets/images/logo.png" alt="UPAP"><div><b>Universidad Politécnica y Artística del Paraguay</b><br><small>Cuenta Corriente - Recibo de pago</small></div><div class="rc-n">${nr}</div></div>
+    <table class="rc-t"><tr><th>Alumno</th><td>${esc(P.nombre||'-')}</td></tr><tr><th>C.I.</th><td>${esc(P.ci||'-')}</td></tr><tr><th>Matrícula</th><td>${esc(P.matricula||'-')}</td></tr>
+    <tr><th>Concepto</th><td>${esc(r[0])}</td></tr><tr><th>Importe</th><td>Gs. ${fmt(r[2])}</td></tr><tr><th>Fecha de pago</th><td>${fd(r[4])}</td></tr></table>
+    <div class="rc-foot">${q?`<img class="rc-qr" src="${q}" alt="QR">`:''}<span>Podés verificar este recibo escaneando el código QR.<br>Réplica académica - documento no oficial.</span></div></div>`;
+}
+
+/* ---- Notificaciones ---- */
+let NOTIF=[];
+async function loadNotif(){
+  const {data}=await sb.from('notificaciones').select('*').order('created_at',{ascending:false}).limit(30);
+  NOTIF=data||[]; const n=NOTIF.filter(x=>!x.leida).length;
+  $('bellN').textContent=n; $('bellN').classList.toggle('d-none',!n);
+  $('notifList').innerHTML=NOTIF.map(x=>`<a href="#" class="list-group-item notif-item ${x.leida?'':'nueva'}" data-notif="${x.id}" data-vista="${x.vista||''}"><div class="d-flex justify-content-between gap-2"><span>${esc(x.titulo)}</span><small class="text-muted text-nowrap">${fd(x.created_at.slice(0,10))}</small></div>${x.cuerpo?`<small class="text-muted">${esc(x.cuerpo)}</small>`:''}</a>`).join('')
+    ||'<div class="p-3 text-muted">No tenés notificaciones.</div>';
+}
+
+/* ---- Primer ingreso: contraseña personal y consentimiento ---- */
+function maybeOnboarding(){
+  const needPw=!!PROFILE.must_change_password,needCons=!PROFILE.consentimiento_at;
+  if(!needPw&&!needCons)return;
+  $('onbPw').style.display=needPw?'':'none';$('onbCons').style.display=needCons?'':'none';
+  bootstrap.Modal.getOrCreateInstance($('onbModal'),{backdrop:'static',keyboard:false}).show();
+  $('onbBtn').onclick=async()=>{
+    const msg=t=>$('onbMsg').innerHTML=`<div class="alert alert-danger py-2 small">${t}</div>`;
+    const a=$('onbP1').value,b=$('onbP2').value;
+    if(needPw){if(a.length<6)return msg('La contraseña debe tener al menos 6 caracteres.');if(a!==b)return msg('Las contraseñas no coinciden.');}
+    if(needCons&&!$('onbOk').checked)return msg('Para continuar tenés que aceptar el tratamiento de datos.');
+    $('onbBtn').disabled=true;
+    if(needPw){const {error}=await sb.auth.updateUser({password:a});if(error){$('onbBtn').disabled=false;return msg(esc(error.message));}}
+    const {error:e2}=await sb.rpc('completar_onboarding',{p_consent:true});
+    $('onbBtn').disabled=false; if(e2)return msg(esc(e2.message));
+    PROFILE.must_change_password=false;PROFILE.consentimiento_at=new Date().toISOString();
+    bootstrap.Modal.getOrCreateInstance($('onbModal')).hide();
+  };
+}
+
+/* ---- Inscripciones: materias y mesas de examen ---- */
+let PLAN=[],PERIODOS=[],MESAS=[],INSC=[];
+async function loadInsc(){
+  const [a,b,c,d]=await Promise.all([sb.from('plan_materias').select('*').order('semestre'),sb.from('periodos').select('*').order('periodo'),
+    sb.from('mesas_examen').select('*').order('fecha'),sb.from('inscripciones_examen').select('*')]);
+  PLAN=a.data||[];PERIODOS=b.data||[];MESAS=c.data||[];INSC=d.data||[];renderInsc();
+}
+function renderInsc(){
+  if(!$('inscMatBody'))return;
+  const per=(PERIODOS.find(p=>p.inscripcion_abierta)||{}).periodo,rowsAll=Object.values(ALL).flatMap(x=>x.rows);
+  const aprob=new Set(rowsAll.filter(r=>r.nota!=null&&r.nota>=2).map(r=>r.m)),cursando=new Set(rowsAll.filter(r=>r.nota==null).map(r=>r.m));
+  const cur=PERS.length?semNum(PERS[0]):0;
+  $('inscMatInfo').textContent=per?`Inscripción abierta para el semestre ${per}. Se controlan las correlatividades y que no tengas cuotas vencidas.`:'No hay inscripción a materias abierta en este momento.';
+  const cand=PLAN.filter(m=>!aprob.has(m.materia)&&m.semestre<=cur+1);
+  $('inscMatBody').innerHTML=cand.map(m=>{
+    const ins=per&&ALL[per]&&ALL[per].rows.some(r=>r.m===m.materia),blk=m.requiere&&!aprob.has(m.requiere);
+    const est=ins?'<span class="badge badge-info">Inscripto</span>':cursando.has(m.materia)?'<span class="badge badge-wait">Cursando</span>':blk?`<span class="badge badge-no">Bloqueada</span><small class="text-muted d-block">Aprobá antes: ${esc(m.requiere)}</small>`:'<span class="badge badge-ok">Disponible</span>';
+    const btn=per&&!ins&&!blk&&!cursando.has(m.materia)?`<button class="btn btn-sm btn-upap" data-insc-mat="${esc(m.materia)}" data-per="${per}">Inscribirme</button>`:'';
+    return `<tr><td>${m.semestre}º</td><td>${esc(m.materia)}</td><td>${esc(m.profesor||'-')}</td><td>${esc(m.requiere||'-')}</td><td>${est}</td><td>${btn}</td></tr>`}).join('')
+    ||'<tr><td colspan="6" class="text-center text-muted">No hay materias disponibles para inscribirte.</td></tr>';
+  const cp=PERS[0],hoy=new Date(today()+'T12:00:00');
+  $('mesaBody').innerHTML=MESAS.filter(m=>m.periodo===cp).map(m=>{
+    const r=((ALL[cp]||{}).rows||[]).find(x=>x.m===m.materia); if(!r)return '';
+    const ins=INSC.find(i=>i.mesa_id===m.id&&i.estado==='Inscripto'),dias=Math.round((new Date(m.fecha+'T12:00:00')-hoy)/864e5);
+    let est='',btn='';
+    if(ins){est='<span class="badge badge-ok">Inscripto</span>';if(dias>=1)btn=`<button class="btn btn-sm btn-outline-danger" data-insc-cancel="${ins.id}">Cancelar</button>`;}
+    else if(dias<2)est='<span class="badge badge-wait">Cerrada</span>';
+    else if(m.tipo==='Final'&&r.fo!=null)est='<span class="badge badge-wait">Ya rendido</span>';
+    else if(m.tipo==='Complementario'&&!(r.fo!=null&&(r.proceso||0)+r.fo<60))est='<small class="text-muted">Solo para reprobados del final</small>';
+    else if(r.hab&&!r.hab.habilitado)est=`<span class="badge badge-no">No habilitado</span><small class="text-muted d-block">${esc(r.hab.motivo||'')}</small>`;
+    else{est='<span class="badge badge-info">Abierta</span>';btn=`<button class="btn btn-sm btn-upap" data-insc-mesa="${m.id}">Inscribirme</button>`;}
+    return `<tr><td>${fd(m.fecha)}</td><td>${m.hora||'-'}</td><td>${esc(m.materia)}</td><td>${m.tipo}</td><td>${esc(m.aula||'-')}</td><td>${m.cupo}</td><td>${est}</td><td>${btn}</td></tr>`}).join('')
+    ||'<tr><td colspan="8" class="text-center text-muted">No hay mesas de examen publicadas.</td></tr>';
+}
+async function rpcMsg(fn,args){
+  const {data,error}=await sb.rpc(fn,args);
+  $('inscMsg').innerHTML=`<div class="alert alert-${error?'danger':'success'} py-2 small">${esc(error?error.message:(data||'Listo'))}</div>`;
+  await loadInsc();await loadAcad();
+}
+
+function initV4(){
+  $('bell').onclick=()=>{loadNotif();bootstrap.Modal.getOrCreateInstance($('notifModal')).show();};
+  $('notifAll').onclick=async()=>{await sb.from('notificaciones').update({leida:true}).eq('alumno_id',SESSION.user.id).eq('leida',false);loadNotif();};
+  document.addEventListener('click',async e=>{
+    const rb=e.target.closest('[data-recibo]');if(rb){printHtml(reciboHtml(currentData.cta[+rb.dataset.recibo]));return;}
+    const n=e.target.closest('[data-notif]');if(n){e.preventDefault();await sb.from('notificaciones').update({leida:true}).eq('id',+n.dataset.notif);
+      bootstrap.Modal.getOrCreateInstance($('notifModal')).hide();if(n.dataset.vista)location.hash=n.dataset.vista;loadNotif();return;}
+    const im=e.target.closest('[data-insc-mat]');if(im){rpcMsg('inscribir_materia',{p_periodo:im.dataset.per,p_materia:im.dataset.inscMat});return;}
+    const ie=e.target.closest('[data-insc-mesa]');if(ie){rpcMsg('inscribir_examen',{p_mesa:+ie.dataset.inscMesa});return;}
+    const ic=e.target.closest('[data-insc-cancel]');if(ic){rpcMsg('cancelar_inscripcion',{p_id:+ic.dataset.inscCancel});}
+  });
+  loadNotif();loadInsc();
+  sb.channel('v4').on('postgres_changes',{event:'*',schema:'public',table:'notificaciones'},loadNotif)
+    .on('postgres_changes',{event:'*',schema:'public',table:'inscripciones_examen'},loadInsc)
+    .on('postgres_changes',{event:'*',schema:'public',table:'mesas_examen'},loadInsc).subscribe();
+  // cierre de sesión por inactividad (30 min)
+  let idle;const reset=()=>{clearTimeout(idle);idle=setTimeout(async()=>{await sb.auth.signOut();location.replace('index.html?expirada=1');},30*60*1000)};
+  ['click','keydown','mousemove','touchstart'].forEach(ev=>document.addEventListener(ev,reset,{passive:true}));reset();
+}
+
+/* ---- Inicialización ---- */
 (async()=>{
   try{
     const {data:{session}}=await sb.auth.getSession();
     if(!session){location.replace('index.html');return;}
-    const ci=(session.user.email||'').split('@')[0];
-    $('uCi').textContent='CI '+ci; $('uName').textContent='Alumno '+ci; $('uCi2').textContent='CI '+ci; $('uName2').textContent='Alumno '+ci;
-    document.querySelectorAll('.uFirst').forEach(e=>e.textContent='alumno/a');
-    
-    initExtra(ci);
-    renderAll();
+    SESSION=session;
+    const {data:pf}=await sb.from('profiles').select('nombre,ci,email,carrera,ingreso,matricula,codigo_verif,must_change_password,consentimiento_at').eq('id',session.user.id).single();
+    PROFILE=pf||{};
+    const ci=PROFILE.ci||(session.user.email||'').split('@')[0], nom=PROFILE.nombre||('Alumno '+ci);
+    $('uCi').textContent=$('uCi2').textContent='CI '+ci; $('uName').textContent=$('uName2').textContent=nom;
+    document.querySelectorAll('.uFirst').forEach(e=>e.textContent=nom.split(' ')[0]);
+    renderPerfil(); initExtra(ci);
+    await loadAcad();
+    await loadFoto();
+    initV4(); maybeOnboarding();
     show(location.hash.slice(1));
-  }catch(e){location.replace('index.html');}
+  }catch(e){console.error(e);location.replace('index.html');}
 })();
 $('logout').onclick=async()=>{await sb.auth.signOut();location.replace('index.html');};
 </script>
