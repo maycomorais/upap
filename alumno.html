@@ -117,7 +117,7 @@ a.list-group-item-action b{color:var(--upap)}
   <div class="menu-title">Recursos</div>
     <a class="nav-link" href="https://cicco.org.py/" target="_blank"><i class="mdi mdi-book-open-variant"></i>Bibliotecas virtuales</a>
   </nav>
-  <div class="px-4 py-3 small" style="color:#8391a2">Versión 4.2</div>
+  <div class="px-4 py-3 small" style="color:#8391a2">Versión 4.3</div>
 </aside>
 
 <header id="top">
@@ -155,7 +155,7 @@ a.list-group-item-action b{color:var(--upap)}
       <p class="text-muted small">El presente informe es para uso interno de la institución, no tiene valor para terceros.</p>
       <div class="d-flex justify-content-between mb-2 flex-wrap gap-2">
         <label class="small">Mostrar <select id="calLen" class="form-select form-select-sm d-inline-block w-auto"><option>5</option><option selected>10</option><option>25</option></select> registros</label>
-        <label class="small">Buscar: <input id="calQ" class="form-control form-control-sm d-inline-block w-auto"></label>
+        <label class="small">Buscar: <input id="calQ" type="search" name="buscar_materia" autocomplete="off" placeholder="Materia o profesor" class="form-control form-control-sm d-inline-block w-auto"></label>
       </div>
       <div class="table-responsive"><table class="table table-hover align-middle mb-2">
         <thead><tr><th>Materia / Profesor</th><th>Asist.</th><th>1er P. <small>/20</small></th><th>2º P. <small>/20</small></th><th>Oral <small>/5</small></th><th>Práctico <small>/5</small></th><th>Recup.</th><th>Proceso <small>/50</small></th><th>Habilitación</th><th>Final <small>/50</small></th><th>Compl. <small>/50</small></th><th>Total</th><th>Nota</th><th>Situación</th></tr></thead>
@@ -379,6 +379,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setSide(false)});
 
 /* ---- Renderizações Dinâmicas ---- */
 let page=1;
+const norm=t=>String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const nb=n=>n==null?'<span class="badge badge-wait">-</span>':`<span class="badge ${n>=2?'badge-ok':'badge-no'}">${n}</span>`;
 const sit=n=>n==null?'<span class="badge badge-wait">En curso</span>':`<span class="badge ${n>=2?'badge-ok':'badge-no'}">${n>=2?'Aprobado':'Reprobado'}</span>`;
 const dash='<span class="text-muted">-</span>';
@@ -386,8 +387,8 @@ const pv=(v,max)=>v==null?dash:`<span class="${v/max<.6?'text-danger':''}">${v}<
 const hb=r=>!r.hab?dash:r.hab.habilitado?'<span class="badge badge-ok">Habilitado</span>':`<span class="badge badge-no">No habilitado</span><small class="text-muted d-block">${esc(r.hab.motivo||'')}</small>`;
 const pn=v=>v==null?dash:`${pc(v)} <small class="text-muted">(${nota(v)})</small>`;
 function renderCal(){
-  const q=$('calQ').value.toLowerCase(), len=+$('calLen').value;
-  const rows=currentData.rows.filter(r=>(r.m+' '+r.prof).toLowerCase().includes(q));
+  const q=norm($('calQ').value), len=+$('calLen').value;
+  const rows=currentData.rows.filter(r=>norm(r.m+' '+r.prof).includes(q));
   const pages=Math.max(1,Math.ceil(rows.length/len)); page=Math.min(page,pages);
   const s=(page-1)*len, cur=rows.slice(s,s+len);
   $('calBody').innerHTML=cur.map(r=>`<tr><td><b>${esc(r.m)}</b><br><small class="text-muted">${esc(r.prof)}</small></td><td>${r.asist==null?'-':r.asist+'%'}</td>
@@ -813,6 +814,9 @@ function initV4(){
     await loadAcad();
     await loadFoto();
     initV4(); maybeOnboarding();
+    // el navegador a veces autocompleta el buscador con el CI: se limpia
+    $('calQ').value='';
+    setTimeout(()=>{const v=$('calQ').value;if(v&&[PROFILE.ci,PROFILE.email,SESSION.user.email].includes(v)){$('calQ').value='';renderCal();}},800);
     show(location.hash.slice(1));
   }catch(e){console.error(e);location.replace('index.html');}
 })();

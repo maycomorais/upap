@@ -1,5 +1,5 @@
 // Versión de la aplicación: súbela cada vez que cambies los archivos (evita que el navegador use copias viejas)
-const APP_VERSION = '4.2';
+const APP_VERSION = '4.3';
 
 // 1. Configuración de Supabase
 const SUPABASE_URL = 'https://udmogmypguwszgnxuyys.supabase.co';
